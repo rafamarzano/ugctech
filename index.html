@@ -57,6 +57,12 @@ ul,ol{list-style:none}
 #visor img{width:100%;max-height:70vh;object-fit:contain;margin:10px 0}
 #visor p{font:400 21px/1.2 var(--mono)}
 #fechar{display:block;margin-left:auto}
+#player{margin:auto;padding:10px;width:min(420px,94vw);max-height:96vh;color:var(--preto)}
+#player::backdrop{background:rgba(26,26,26,.8)}
+#player .tela{position:relative;width:100%;aspect-ratio:9/16;max-height:calc(96vh - 110px);margin:10px auto;background:var(--preto)}
+#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#player p{font:400 21px/1.2 var(--mono)}
+#fecharPlayer{display:block;margin-left:auto}
 
 main{max-width:1080px;margin:0 auto;padding:24px 14px 40px;display:flex;flex-direction:column;gap:34px}
 .janela{padding:3px;min-width:0;scroll-margin-top:70px;box-shadow:inset -1px -1px 0 var(--sombra),inset 1px 1px 0 #f4f2ee,6px 6px 0 rgba(26,26,26,.22)}
@@ -369,6 +375,12 @@ footer ul{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bot
   <p id="visorLegenda"></p>
 </dialog>
 
+<dialog class="alto" id="player" aria-labelledby="playerLegenda">
+  <button class="botao alto" id="fecharPlayer" type="button">fechar ×</button>
+  <div class="tela"><iframe id="playerVideo" title="vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <p id="playerLegenda"></p>
+</dialog>
+
 <!-- 8. RODAPÉ -->
 <footer class="alto">
   <p class="logo" data-t="nome"></p>
@@ -474,10 +486,10 @@ const CONFIG = {
   trabalhos: [
     { titulo: "fotos horizontais", marca: "SCRL", nicho: "criativos", formato: "tutorial", link: "https://youtube.com/shorts/Vmw91tOkkgs", capa: "https://i.ytimg.com/vi/Vmw91tOkkgs/hqdefault.jpg" },
     { titulo: "perfil mais criativo", marca: "SCRL", nicho: "criativos", formato: "camera", link: "https://youtube.com/shorts/0DwORexkXMs", capa: "https://i.ytimg.com/vi/0DwORexkXMs/hqdefault.jpg" },
-    { titulo: "vídeos com IA para Shorts", marca: "Picsart", nicho: "ia", formato: "tutorial", link: "https://www.instagram.com/reel/DgWBUaYJcu0/", capa: "picsart-1.jpg", pos: "center 20%" },
+    { titulo: "vídeos com IA para Shorts", marca: "Picsart", nicho: "ia", formato: "tutorial", link: "https://youtube.com/shorts/QxoMkdmaSKA", capa: "picsart-1.jpg", pos: "center 20%" },
     { titulo: "gancho POV e passo a passo", marca: "Picsart", nicho: "ia", formato: "tutorial", link: "https://www.instagram.com/reel/DgQ1LuaJxSj/", capa: "picsart-2.jpg", pos: "center 36%" },
-    { titulo: "passo a passo em texto na tela", marca: "Picsart", nicho: "ia", formato: "gestos", link: "https://www.instagram.com/reel/DgORT3cJrq-/", capa: "picsart-3.jpg", pos: "center 20%" },
-    { titulo: "Picsart conectado ao ChatGPT", marca: "Picsart", nicho: "ia", formato: "camera", link: "https://www.instagram.com/reel/DgLk9CYSUn2/", capa: "picsart-4.jpg", pos: "center 20%" },
+    { titulo: "passo a passo em texto na tela", marca: "Picsart", nicho: "ia", formato: "gestos", link: "https://youtube.com/shorts/SG8lUoboMSY", capa: "picsart-3.jpg", pos: "center 20%" },
+    { titulo: "Picsart conectado ao ChatGPT", marca: "Picsart", nicho: "ia", formato: "camera", link: "https://youtube.com/shorts/mSMtCFec4Rw", capa: "picsart-4.jpg", pos: "center 20%" },
     { titulo: "melhores preços", marca: "Decolar", nicho: "servicos", formato: "camera", link: "https://youtube.com/shorts/0CGx4KUVYXI", capa: "https://i.ytimg.com/vi/0CGx4KUVYXI/hqdefault.jpg" },
     { titulo: "iFood e Decolar", marca: "iFood", nicho: "servicos", formato: "camera", link: "https://youtube.com/shorts/jE8p0SM-2Ck", capa: "https://i.ytimg.com/vi/jE8p0SM-2Ck/hqdefault.jpg" },
     { titulo: "passaporte de pontos", marca: "Decolar", nicho: "servicos", formato: "camera", link: "https://youtube.com/shorts/DnmtUWxcj-0", capa: "https://i.ytimg.com/vi/DnmtUWxcj-0/hqdefault.jpg" },
@@ -775,6 +787,30 @@ por("falas", CONFIG.depoimentos.map(d => {
   return f;
 }));
 
+/* vídeos abrem dentro do portfólio */
+function videoEmbutido(url){
+  let m = url.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if(m) return "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&playsinline=1&rel=0";
+  m = url.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/);
+  if(m) return "https://www.instagram.com/reel/" + m[1] + "/embed/";
+  return null;
+}
+const player = $("player"), playerVideo = $("playerVideo");
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if(!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  const src = videoEmbutido(a.href);
+  if(!src) return;
+  e.preventDefault();
+  const titulo = a.querySelector("h3");
+  $("playerLegenda").textContent = titulo ? titulo.textContent : (a.closest(".resultado")?.querySelector("h3")?.textContent || "");
+  playerVideo.src = src;
+  player.showModal();
+});
+const pararVideo = () => { playerVideo.src = "about:blank"; };
+$("fecharPlayer").onclick = () => player.close();
+player.onclick = e => { if(e.target === player) player.close(); };
+player.addEventListener("close", () => { if(!player.open) pararVideo(); });
 /* troca entre as abas */
 const ABAS = { "#outros-trabalhos": "aba-outros", "#fotos": "aba-fotos" };
 function trocarAba(){
