@@ -98,7 +98,8 @@ h3{font:700 17px/1.35 var(--texto)}
 
 .sobre{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:center}
 .sobre p{margin-bottom:14px;max-width:60ch}
-@media (min-width:821px){.sobre{align-items:stretch}.sobre>.foto{max-width:none;display:flex}.sobre>.foto img{aspect-ratio:auto;height:100%;min-height:100%;object-position:center 30%}}
+.sobre-fichas{grid-column:1/-1}
+@media (min-width:821px){.sobre{grid-template-columns:.9fr 1.1fr}.sobre>.foto{max-width:none}}
 
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));justify-content:center;gap:18px}
 .destaque{display:flex;flex-direction:column;gap:8px;padding:8px;text-decoration:none}
@@ -280,6 +281,8 @@ body{padding-bottom:46px}
     <div>
       <h2 id="t-sobre" data-t="sobre.titulo"></h2>
       <div id="textoSobre"></div>
+    </div>
+    <div class="sobre-fichas">
       <dl class="fichas" id="fichas"></dl>
       <p class="etiqueta" data-t="sobre.selo"></p>
     </div>
