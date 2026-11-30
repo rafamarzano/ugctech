@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganhe dinheiro com IA · guia grátis da Rafa</title>
+<meta name="description" content="Guia grátis da Rafa (@rafasprojects): crie um canal de historinhas animadas com IA, Picsart e Claude ou ChatGPT, sem gravar nenhuma cena.">
+<meta property="og:title" content="Ganhe dinheiro com IA · guia grátis da Rafa">
+<meta property="og:description" content="historinhas animadas com IA, do primeiro roteiro até o YouTube Shorts, sem gravar nenhuma cena">
+<meta property="og:image" content="https://rafamarzano.github.io/ugctech/ia/pag1.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14' fill='%23ff1493'>★</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --janela:#d4d0c8; --barra:#add8e6; --fundo:#d6eef8; --rosa:#ff1493; --rosa-claro:#ffc0e0;
+  --manteiga:#fff4b8; --menta:#bdf0d5; --lilas:#d8b8f8; --preto:#1a1a1a; --branco:#ffffff; --sombra:#808080;
+  --pixel:'Press Start 2P',monospace; --mono:'VT323',monospace; --texto:'DM Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 var(--texto);color:var(--preto);background-color:var(--fundo);
+  background-image:linear-gradient(rgba(255,255,255,.7) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.7) 1px,transparent 1px);
+  background-size:24px 24px;padding-bottom:46px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{list-style:none}
+:focus-visible{outline:3px dotted var(--preto);outline-offset:3px}
+.alto{background:var(--janela);border:2px solid;border-color:var(--branco) var(--preto) var(--preto) var(--branco);box-shadow:inset -1px -1px 0 var(--sombra),inset 1px 1px 0 #f4f2ee}
+.fundo-baixo{background:var(--branco);border:2px solid;border-color:var(--sombra) var(--branco) var(--branco) var(--sombra);box-shadow:inset 1px 1px 0 var(--preto)}
+.botao{display:inline-block;font:400 22px/1 var(--mono);text-decoration:none;cursor:pointer;color:var(--preto);padding:11px 18px;text-align:center}
+.botao.rosa{background:var(--rosa);box-shadow:inset -1px -1px 0 #a3005c,inset 1px 1px 0 #ff9bd0}
+.botao:active{border-color:var(--preto) var(--branco) var(--branco) var(--preto);box-shadow:inset 1px 1px 0 var(--sombra)}
+/* faixa do topo */
+.faixa{background:var(--preto);color:var(--branco);overflow:hidden;white-space:nowrap;font:400 19px/1 var(--mono);padding:7px 0;border-bottom:2px solid var(--rosa)}
+.faixa .trilho{display:inline-block;animation:rolar 30s linear infinite}
+.faixa span{margin:0 18px}.faixa b{color:var(--rosa);font-weight:400}
+@keyframes rolar{to{transform:translateX(-50%)}}
+.topo{position:sticky;top:0;z-index:20;padding:6px 8px;border-width:0 0 2px}
+.topo nav{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font:400 11px/1.4 var(--pixel);text-decoration:none;padding:8px 6px}
+.idioma{display:flex;gap:4px}
+.idioma .botao{font-size:19px;padding:6px 10px}
+.idioma .botao[aria-pressed="true"]{background:var(--rosa);border-color:var(--preto) var(--branco) var(--branco) var(--preto);box-shadow:inset 1px 1px 0 var(--sombra)}
+main{max-width:1000px;margin:0 auto;padding:22px 14px 30px;display:flex;flex-direction:column;gap:26px}
+.janela{padding:3px;scroll-margin-top:70px;box-shadow:inset -1px -1px 0 var(--sombra),inset 1px 1px 0 #f4f2ee,6px 6px 0 rgba(26,26,26,.22)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--barra);padding:5px 6px 5px 10px;font:400 20px/1.1 var(--mono)}
+.barra span:first-child{min-width:0;overflow-wrap:anywhere}
+.controles{display:flex;gap:3px;flex:none}
+.controles i{width:20px;height:18px;font:400 17px/12px var(--mono);font-style:normal;text-align:center}
+.corpo{padding:clamp(18px,4vw,36px)}
+h1{font:400 clamp(26px,5vw,50px)/1.35 var(--pixel);text-shadow:4px 4px 0 var(--rosa);margin:10px 0 18px}
+h1 em{font-style:normal;color:var(--rosa);text-shadow:4px 4px 0 var(--preto)}
+h2{font:400 clamp(17px,2.8vw,26px)/1.55 var(--pixel);text-shadow:3px 3px 0 var(--rosa-claro);margin-bottom:12px;text-wrap:balance}
+.etiqueta{display:inline-block;font:400 20px/1 var(--mono);background:var(--manteiga);padding:6px 10px;border:2px solid var(--preto)}
+.sub{font-size:17px;max-width:56ch;margin-bottom:22px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+/* herói */
+.heroi{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.selos li{font:400 19px/1 var(--mono);padding:7px 10px;border:2px solid var(--preto);background:var(--c)}
+.capa-guia{padding:8px;transform:rotate(2deg);max-width:300px;justify-self:center;box-shadow:6px 6px 0 rgba(26,26,26,.25)}
+.capa-guia img{width:100%;height:auto}
+/* quem sou */
+.quem{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.quem .foto{width:150px;padding:6px}
+.quem .foto img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.quem p{max-width:60ch;margin-bottom:12px}
+.numeros{display:flex;flex-wrap:wrap;gap:10px}
+.numeros li{padding:8px 12px;text-align:center;min-width:130px}
+.numeros b{display:block;font:400 18px/1.4 var(--pixel)}
+.numeros span{font:400 18px/1.1 var(--mono)}
+/* guia */
+.guia{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+.paginas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paginas img{width:100%;height:auto;border:2px solid var(--preto);background:var(--branco)}
+.paginas img:first-child{grid-column:1/-1}
+.passos{counter-reset:p;display:flex;flex-direction:column;gap:12px;margin:6px 0 22px}
+.passos li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px 14px}
+.passos li::before{counter-increment:p;content:counter(p);width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--preto);background:var(--c);font:400 16px/1 var(--pixel)}
+.passos b{display:block;font:400 22px/1.1 var(--mono);margin-bottom:2px}
+.passos small{display:block;font-size:14.5px;line-height:1.45}
+.precisa{margin:0 0 22px;padding:12px 14px}
+.precisa b{display:block;font:400 21px/1.1 var(--mono);margin-bottom:6px}
+.precisa li{font-size:14.5px;padding-left:20px;position:relative}
+.precisa li::before{content:"♡";position:absolute;left:0;color:var(--rosa)}
+/* convites */
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.convite .valor{display:inline-block;font:400 clamp(26px,4vw,38px)/1.2 var(--pixel);text-shadow:3px 3px 0 var(--rosa);margin:4px 0 12px}
+.convite p{margin-bottom:18px}
+.nota{font-size:13px;color:#444;margin-top:12px}
+/* rodapé */
+footer{max-width:1000px;margin:0 auto;padding:4px 14px 26px;text-align:center}
+footer .redes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}
+footer .redes .botao{font-size:20px;padding:8px 14px}
+footer p{font:400 18px/1.3 var(--mono)}
+/* barra de tarefas */
+.tarefas{position:fixed;left:0;right:0;bottom:0;z-index:30;height:40px;display:flex;align-items:center;gap:6px;padding:3px 4px;border-width:2px 0 0}
+.tarefas .botao{font-size:20px;padding:4px 10px;height:32px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tarefas b{font:400 10px/1 var(--pixel)}
+.tarefas .estrela{color:var(--rosa);font-size:18px}
+.atual{border-color:var(--preto) var(--branco) var(--branco) var(--preto)!important;box-shadow:inset 1px 1px 0 var(--sombra)!important;background:repeating-conic-gradient(var(--janela) 0 25%,#e8e6e0 0 50%) 0 0/4px 4px!important;cursor:default}
+.bandeja{margin-left:auto;height:32px;display:flex;align-items:center;gap:10px;padding:0 10px;font:400 20px/1 var(--mono);white-space:nowrap}
+.bandeja .cidade::before{content:"●";color:var(--rosa);margin-right:6px;font-size:12px;vertical-align:2px}
+@media (max-width:820px){
+  .heroi,.guia,.dois{grid-template-columns:1fr}
+  .capa-guia{max-width:240px;order:-1}
+}
+@media (max-width:520px){
+  .quem{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .numeros{justify-content:center}
+  .acoes .botao{width:100%}
+  .atual{display:none!important}
+  .bandeja{font-size:18px;padding:0 8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.faixa .trilho{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+<header class="topo alto">
+  <nav aria-label="Menu" data-en-aria="Menu">
+    <a class="logo" href="#inicio">rafa marzano</a>
+    <div class="idioma" role="group" aria-label="Idioma" data-en-aria="Language">
+      <button class="botao alto" type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button class="botao alto" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main id="inicio">
+
+<!-- 1. CHAMADA -->
+<section class="janela alto" aria-labelledby="t-heroi">
+  <div class="barra" aria-hidden="true"><span>ganhar_dinheiro_com_ia.exe</span><span class="controles"><i class="alto">_</i><i class="alto">□</i><i class="alto">×</i></span></div>
+  <div class="corpo heroi">
+    <div>
+      <p class="etiqueta" data-en="free guide ★ @rafasprojects">guia grátis ★ @rafasprojects</p>
+      <h1 id="t-heroi" data-en="make money <em>with AI</em>">ganhe dinheiro <em>com IA</em></h1>
+      <p class="sub" data-en="a step-by-step guide with ready-to-use prompts to start a channel of animated kids' stories with Picsart and Claude or ChatGPT. no filming, no camera, just your voice telling the story.">um guia passo a passo, com prompts prontos, para criar um canal de historinhas animadas com o Picsart e o Claude ou o ChatGPT. sem gravar nenhuma cena: só a sua voz contando a história.</p>
+      <div class="acoes">
+        <a class="botao alto rosa" href="#guia" data-en="get the free guide">quero o guia grátis</a>
+        <a class="botao alto" href="#picsart" data-en="US$10 bonus on Picsart">bônus de US$ 10 no Picsart</a>
+      </div>
+      <ul class="selos">
+        <li style="--c:var(--rosa-claro)" data-en="12 pages">12 páginas</li>
+        <li style="--c:var(--menta)" data-en="ready-to-use prompts">prompts prontos</li>
+        <li style="--c:var(--manteiga)" data-en="zero camera">zero câmera</li>
+        <li style="--c:var(--lilas)" data-en="phone or computer">celular ou computador</li>
+      </ul>
+    </div>
+    <a class="capa-guia fundo-baixo" href="#guia" aria-label="Ver o guia" data-en-aria="See the guide"><img src="pag1.jpg" width="909" height="1287" alt="Capa do guia Historinhas animadas com IA, da Rafa" data-en-alt="Cover of Rafa's guide Animated stories with AI"></a>
+  </div>
+</section>
+
+<!-- 2. QUEM SOU -->
+<section class="janela alto" aria-labelledby="t-quem">
+  <div class="barra" aria-hidden="true"><span data-en="about_me.txt">sobre_mim.txt</span><span class="controles"><i class="alto">_</i><i class="alto">□</i><i class="alto">×</i></span></div>
+  <div class="corpo quem">
+    <div class="foto fundo-baixo"><img src="../links/rafa.jpg" width="480" height="480" alt="Rafaela de fones de ouvido ao lado de um tocador de música azul" data-en-alt="Rafaela wearing headphones next to a blue music player"></div>
+    <div>
+      <h2 id="t-quem" data-en="hi, i'm rafa">oi, eu sou a rafa</h2>
+      <p data-en="i'm a content creator in Belo Horizonte, Brazil, and on @rafasprojects i teach people to explore AI creation and digital tools. this guide is exactly how i make AI stories: what to ask, in what order, and the care you need to take to monetize without getting into trouble.">sou criadora de conteúdo em Belo Horizonte e no @rafasprojects ensino a explorar o universo da criação com IA e ferramentas digitais. esse guia é exatamente o jeito que eu faço histórias com IA: o que pedir, em que ordem e os cuidados para monetizar sem susto.</p>
+      <ul class="numeros">
+        <li class="fundo-baixo"><b>+5,7M</b><span data-en="views on my biggest reel">views no maior reel</span></li>
+        <li class="fundo-baixo"><b>SCRL</b><span data-en="ambassador">embaixadora</span></li>
+        <li class="fundo-baixo"><b>Picsart</b><span>Creator Program</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. O GUIA -->
+<section class="janela alto" id="guia" aria-labelledby="t-guia">
+  <div class="barra" aria-hidden="true"><span data-en="ai_stories_guide.pdf">historinhas_com_ia.pdf</span><span class="controles"><i class="alto">_</i><i class="alto">□</i><i class="alto">×</i></span></div>
+  <div class="corpo guia">
+    <div class="paginas">
+      <img src="pag1.jpg" width="909" height="1287" loading="lazy" alt="Capa do guia" data-en-alt="Guide cover">
+      <img src="pag4.jpg" width="909" height="1287" loading="lazy" alt="Página do guia com o pedido para a chuva de ideias" data-en-alt="Guide page with the brainstorm prompt">
+      <img src="pag7.jpg" width="909" height="1287" loading="lazy" alt="Página do guia com o pedido para o Picsart gerar o vídeo" data-en-alt="Guide page with the prompt for Picsart to generate the video">
+    </div>
+    <div>
+      <h2 id="t-guia" data-en="what you'll learn">o que você vai aprender</h2>
+      <p class="sub" data-en="from the first script to YouTube Shorts, with one character of your own and stories that are always new. the guide is in Portuguese.">do primeiro roteiro até o YouTube Shorts, com um personagem que é seu e histórias sempre novas.</p>
+      <ol class="passos">
+        <li class="fundo-baixo" style="--c:var(--rosa-claro)"><div><b data-en="connect Picsart to your AI">conectar o Picsart na sua IA</b><small data-en="the path in Claude and in ChatGPT, side by side, step by step.">o caminho no Claude e no ChatGPT, lado a lado, passo a passo.</small></div></li>
+        <li class="fundo-baixo" style="--c:var(--menta)"><div><b data-en="create the story and the series">criar a história e a série</b><small data-en="brainstorm, the chosen idea, 9 episodes and the scene-by-scene script, with copy-and-paste prompts.">chuva de ideias, a escolhida, 9 episódios e o roteiro cena a cena, com pedidos de copiar e colar.</small></div></li>
+        <li class="fundo-baixo" style="--c:var(--manteiga)"><div><b data-en="generate the video with Picsart">gerar o vídeo no Picsart</b><small data-en="one single prompt, scene by scene, keeping the character the same and checking the credit cost before generating.">um único pedido, cena por cena, sem o personagem mudar e conferindo o custo em créditos antes de gerar.</small></div></li>
+        <li class="fundo-baixo" style="--c:var(--lilas)"><div><b data-en="edit, publish and monetize">montar, publicar e monetizar</b><small data-en="editing, kids' content settings, YouTube's monetization thresholds and 6 precautions so your channel doesn't look automated.">edição, configurações de conteúdo infantil, as réguas de monetização do YouTube e 6 cuidados para o canal não parecer feito no automático.</small></div></li>
+      </ol>
+      <div class="precisa fundo-baixo">
+        <b data-en="what you'll need">o que separar</b>
+        <ul>
+          <li data-en="a Picsart account with credits to generate video">uma conta no Picsart com créditos para gerar vídeo</li>
+          <li data-en="Claude or ChatGPT, just one of them">o Claude ou o ChatGPT, só um dos dois</li>
+          <li data-en="an editing app and a quiet corner to record your voice">um app de edição e um cantinho quieto para gravar a narração</li>
+        </ul>
+      </div>
+      <div class="acoes">
+        <a class="botao alto rosa" href="https://drive.google.com/file/d/1aI89hMhbEFahLHrSNcf7XBVAxZ3b0nq0/view?usp=drivesdk" target="_blank" rel="noopener" data-en="open the free guide ↗">abrir o guia grátis ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CONVITES -->
+<div class="dois">
+  <section class="janela alto convite" id="picsart" aria-labelledby="t-pics">
+    <div class="barra" aria-hidden="true"><span>picsart_creators.exe</span><span class="controles"><i class="alto">_</i><i class="alto">□</i><i class="alto">×</i></span></div>
+    <div class="corpo">
+      <h2 id="t-pics" data-en="create with Picsart">crie com o Picsart</h2>
+      <span class="valor" data-en="US$10">US$ 10</span>
+      <p data-en="join the Picsart Creator Program with my invite. when your first post is approved in the program, you get a US$10 bonus.">entre no Picsart Creator Program pelo meu convite. quando a sua primeira publicação for aprovada no programa, você ganha US$ 10 de bônus.</p>
+      <a class="botao alto rosa" href="https://picsartcreators.com/join/0GEL3y" target="_blank" rel="noopener" data-en="join with my invite ↗">entrar pelo meu convite ↗</a>
+      <p class="nota" data-en="this is my referral link.">é o meu link de indicação.</p>
+    </div>
+  </section>
+  <section class="janela alto convite" id="sideshift" aria-labelledby="t-side">
+    <div class="barra" aria-hidden="true"><span>sideshift.exe</span><span class="controles"><i class="alto">_</i><i class="alto">□</i><i class="alto">×</i></span></div>
+    <div class="corpo">
+      <h2 id="t-side" data-en="earn in dollars">ganhe em dólar</h2>
+      <span class="valor">US$</span>
+      <p data-en="start earning in US dollars with Sideshift. sign up with my invite.">comece a ganhar em dólar com a Sideshift. faça o seu cadastro pelo meu convite.</p>
+      <a class="botao alto" href="https://app.sideshift.app/r/RAFAELAMARZANO" target="_blank" rel="noopener" data-en="join Sideshift ↗">entrar na Sideshift ↗</a>
+      <p class="nota" data-en="this is my referral link.">é o meu link de indicação.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <ul class="redes">
+    <li><a class="botao alto" href="https://www.instagram.com/rafasprojects/" target="_blank" rel="noopener">instagram</a></li>
+    <li><a class="botao alto" href="https://www.tiktok.com/@rafasprojects" target="_blank" rel="noopener">tiktok</a></li>
+    <li><a class="botao alto" href="../" data-en="portfolio">portfólio</a></li>
+    <li><a class="botao alto" href="../links/" data-en="all links">todos os links</a></li>
+  </ul>
+  <p>@rafasprojects ★ Belo Horizonte</p>
+</footer>
+
+<div class="tarefas alto" role="navigation" aria-label="Barra de tarefas" data-en-aria="Taskbar">
+  <a class="botao alto" href="../links/"><span class="estrela" aria-hidden="true">★</span><b data-en="start">iniciar</b></a>
+  <span class="botao alto atual">ganhar_dinheiro_com_ia.exe</span>
+  <div class="bandeja fundo-baixo"><span class="cidade">Belo Horizonte</span><time id="relogio"></time></div>
+</div>
+
+<script>
+const FAIXA = {
+  pt: ["<b>✦</b> e-book grátis", "historinhas com IA", "<b>✦</b> picsart + claude + chatgpt", "youtube shorts", "<b>✦</b> sem gravar nada", "@rafasprojects"],
+  en: ["<b>✦</b> free e-book", "AI stories", "<b>✦</b> picsart + claude + chatgpt", "youtube shorts", "<b>✦</b> no filming", "@rafasprojects"]
+};
+let idioma = "pt";
+try { idioma = localStorage.getItem("idioma") === "en" ? "en" : "pt"; } catch(e) {}
+if(/[?&]lang=en/.test(location.search)) idioma = "en";
+document.querySelectorAll("[data-en]").forEach(e => e.dataset.pt = e.innerHTML);
+document.querySelectorAll("[data-en-alt]").forEach(e => e.dataset.ptAlt = e.alt);
+document.querySelectorAll("[data-en-aria]").forEach(e => e.dataset.ptAria = e.getAttribute("aria-label"));
+const titulo = { pt: document.title, en: "Make money with AI · Rafa's free guide" };
+function aplicar(){
+  const en = idioma === "en";
+  document.documentElement.lang = en ? "en" : "pt-BR";
+  document.title = titulo[idioma];
+  document.querySelectorAll("[data-en]").forEach(e => e.innerHTML = en ? e.dataset.en : e.dataset.pt);
+  document.querySelectorAll("[data-en-alt]").forEach(e => e.alt = en ? e.dataset.enAlt : e.dataset.ptAlt);
+  document.querySelectorAll("[data-en-aria]").forEach(e => e.setAttribute("aria-label", en ? e.dataset.enAria : e.dataset.ptAria));
+  document.querySelectorAll(".idioma .botao").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === idioma)));
+  const itens = FAIXA[idioma].map(t => "<span>" + t + "</span>").join("");
+  document.getElementById("trilho").innerHTML = itens + itens + itens + itens;
+  relogio();
+}
+function relogio(){
+  const agora = new Date(), loc = idioma === "en" ? "en-US" : "pt-BR", fuso = "America/Sao_Paulo", r = document.getElementById("relogio");
+  r.textContent = agora.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", timeZone: fuso });
+  r.title = agora.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", timeZone: fuso });
+}
+document.querySelectorAll(".idioma .botao").forEach(b => b.onclick = () => { idioma = b.dataset.lang; try { localStorage.setItem("idioma", idioma); } catch(e) {} aplicar(); });
+setInterval(relogio, 10000);
+aplicar();
+</script>
+</body>
+</html>
