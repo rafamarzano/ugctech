@@ -189,6 +189,40 @@ footer ul{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bot
   h1{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trilho,.entrou{animation:none}}
+
+/* idioma PT/EN */
+.idioma{display:flex;gap:4px;margin-left:auto}
+.idioma .botao{font-size:19px;padding:7px 10px;min-width:44px}
+/* barra de tarefas estilo PC */
+body{padding-bottom:46px}
+.tarefas{position:fixed;left:0;right:0;bottom:0;z-index:30;height:40px;display:flex;align-items:center;gap:6px;padding:3px 4px;border-width:2px 0 0}
+.tarefas .botao{font-size:20px;padding:4px 10px;height:32px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+#iniciar b{font:400 10px/1 var(--pixel)}
+#iniciar .estrela{color:var(--rosa);font-size:18px}
+#iniciar[aria-expanded="true"]{border-color:var(--preto) var(--branco) var(--branco) var(--preto);box-shadow:inset 1px 1px 0 var(--sombra)}
+.tarefas .sep{width:2px;align-self:stretch;margin:2px 2px;border-left:1px solid var(--sombra);border-right:1px solid var(--branco)}
+#tarefaAtual{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:240px;border-color:var(--preto) var(--branco) var(--branco) var(--preto);box-shadow:inset 1px 1px 0 var(--sombra);background:repeating-conic-gradient(var(--janela) 0 25%,#e8e6e0 0 50%) 0 0/4px 4px}
+.bandeja{margin-left:auto;height:32px;display:flex;align-items:center;gap:10px;padding:0 10px;font:400 20px/1 var(--mono);white-space:nowrap}
+.bandeja .cidade::before{content:"●";color:var(--rosa);margin-right:6px;font-size:12px;vertical-align:2px}
+#menuIniciar{position:fixed;left:4px;bottom:42px;z-index:31;display:flex;min-width:250px}
+#menuIniciar[hidden]{display:none}
+#menuIniciar .lateral{writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(0deg,var(--rosa),var(--lilas));color:var(--branco);font:400 11px/1 var(--pixel);padding:10px 7px;letter-spacing:1px}
+#menuIniciar ul{flex:1;padding:3px}
+#menuIniciar a{display:flex;gap:10px;align-items:center;padding:7px 12px;font:400 21px/1.1 var(--mono);text-decoration:none}
+#menuIniciar a:hover,#menuIniciar a:focus-visible{background:var(--barra);outline:none}
+#menuIniciar a i{font-style:normal;width:20px;text-align:center}
+#menuIniciar hr{border:0;border-top:1px solid var(--sombra);border-bottom:1px solid var(--branco);margin:3px 2px}
+@media (max-width:820px){
+  .topo nav{gap:8px}
+  .idioma{order:1}
+  .idioma .botao{font-size:18px;padding:6px 8px;min-width:0}
+  #abrir{order:2;font-size:19px;padding:6px 10px}
+  #menu{order:3}
+}
+@media (max-width:520px){
+  #tarefaAtual{display:none}
+  .bandeja{gap:8px;padding:0 8px;font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -199,6 +233,10 @@ footer ul{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bot
     <a class="logo" href="#inicio" id="logo"></a>
     <button class="botao alto" id="abrir" type="button" aria-expanded="false" aria-controls="menu">☰ menu</button>
     <ul id="menu"></ul>
+    <div class="idioma" role="group" aria-label="Idioma do site">
+      <button class="botao alto" type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button class="botao alto" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </nav>
 </header>
 
@@ -388,6 +426,22 @@ footer ul{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bot
   <ul id="redes"></ul>
   <p id="direitos"></p>
 </footer>
+
+
+<!-- BARRA DE TAREFAS -->
+<div class="alto" id="menuIniciar" hidden>
+  <div class="lateral" aria-hidden="true">rafa marzano</div>
+  <ul id="listaIniciar"></ul>
+</div>
+<div class="tarefas alto" role="navigation" aria-label="Barra de tarefas">
+  <button class="botao alto" id="iniciar" type="button" aria-expanded="false" aria-controls="menuIniciar"><span class="estrela" aria-hidden="true">★</span><b>iniciar</b></button>
+  <span class="sep" aria-hidden="true"></span>
+  <a class="botao alto" id="tarefaAtual" href="#inicio">rafaela_marzano.exe</a>
+  <div class="bandeja fundo-baixo">
+    <span class="cidade">Belo Horizonte</span>
+    <time id="relogio"></time>
+  </div>
+</div>
 
 <!-- FOTOS EMBUTIDAS (não precisa editar) -->
 <script>
@@ -603,6 +657,162 @@ const CONFIG = {
 };
 /* ===================== FIM DO CONFIG ===================== */
 
+/* ===================== IDIOMA (PT/EN) =====================
+   EDITE AQUI: tradução em inglês. à esquerda o texto em português, exatamente
+   como está no site; à direita o texto em inglês. texto sem tradução fica em português. */
+const EN = {
+  // menu, abas e botões
+  "pular para o conteúdo": "skip to content", "sobre": "about", "destaques": "highlights", "trabalhos": "work",
+  "serviços": "services", "números": "numbers", "contato": "contact", "outros trabalhos": "other work", "fotos": "photos",
+  "falar comigo": "talk to me", "ver os trabalhos": "see my work", "ver outros trabalhos": "see other work", "ver fotos": "see photos",
+  "voltar para tech": "back to tech", "fechar ×": "close ×", "vídeo": "video", "iniciar": "start",
+  "todos": "all", "por nicho": "by niche", "por formato": "by format", "em breve": "coming soon",
+  "vídeos desse formato em breve": "videos in this format coming soon",
+  // títulos das janelas
+  "sobre_mim.txt": "about_me.txt", "destaques.avi": "highlights.avi", "C:\\trabalhos\\": "C:\\work\\", "servicos.zip": "services.zip",
+  "resultados.xls": "results.xls", "nova_mensagem.eml": "new_message.eml", "C:\\outros_trabalhos\\": "C:\\other_work\\", "C:\\fotos\\": "C:\\photos\\",
+  // seções
+  "conteúdos de destaque": "featured content",
+  "dá o play nos vídeos que eu quero que você veja primeiro": "hit play on the videos i want you to see first",
+  "contas que eu opero": "accounts i run",
+  "canvas ugc: uma conta dedicada ao seu app, com roteiro, gravação e postagem": "canvas ugc: an account dedicated to your app, with scripting, filming and posting",
+  "trabalhos em tech": "tech work", "veja por nicho ou por formato": "browse by niche or by format",
+  "como eu te ajudo": "how i can help", "formatos pensados para app, software, ia e gadget": "formats made for apps, software, ai and gadgets",
+  "números que falam por mim": "numbers that speak for me", "meu ritmo": "my pace", "resultados de conteúdo": "content results",
+  "o que as marcas disseram": "what brands said", "bora criar juntos?": "shall we create together?",
+  "nome": "name", "e-mail": "email", "mensagem": "message", "preparar e-mail": "write email",
+  "chamar no whatsapp": "message on whatsapp", "enviar e-mail": "send email", "ver o instagram": "see instagram", "ver o tiktok": "see tiktok",
+  "valores sob consulta": "pricing on request", "portfólio completo": "full portfolio",
+  // textos para leitor de tela
+  "Menu principal": "Main menu", "Abas do portfólio": "Portfolio tabs", "Organizar trabalhos": "Sort work", "Filtrar trabalhos": "Filter work",
+  "Filtrar outros trabalhos": "Filter other work", "Idioma do site": "Site language", "Barra de tarefas": "Taskbar",
+  "Rafaela de fones de ouvido ao lado de um tocador de música azul": "Rafaela wearing headphones next to a blue music player",
+  "Rafaela olhando por cima do ombro, com presilhas no cabelo, brilhos nos olhos e corpete xadrez rosa": "Rafaela looking over her shoulder, with hair clips, glitter around her eyes and a pink plaid corset",
+  // CONFIG: capa e sobre
+  "criadora de conteúdo UGC": "UGC content creator",
+  "me conta sobre o seu app ou produto e o que o vídeo precisa mostrar": "tell me about your app or product and what the video needs to show",
+  "eu transformo a tela do seu app em um vídeo que dá vontade de testar, com roteiro, narração e jeito de indicação de amiga.": "i turn your app's screen into a video that makes people want to try it, with a script, voiceover and the feel of a friend's recommendation.",
+  "views somadas em 2 reels": "combined views on 2 reels", "marcas atendidas": "brands served", "26 anos": "26 yrs", "belo horizonte/mg": "belo horizonte, brazil",
+  "oi, eu sou a rafa": "hi, i'm rafa",
+  "sou criadora de conteúdo em Belo Horizonte e o meu foco aqui é tech: apps, ferramentas criativas e inteligência artificial. mostro na tela como o recurso funciona e o que dá para fazer com ele, em uma linguagem simples.": "i'm a content creator based in Belo Horizonte, Brazil, and my focus here is tech: apps, creative tools and artificial intelligence. i show on screen how a feature works and what you can do with it, in simple language.",
+  "sou embaixadora da SCRL, e dois reels que fiz sobre o app passaram de 5,7 milhões e 1,3 milhão de views. também faço parte do Picsart Creator Program, com vídeos criados usando IA, e no @rafasprojects ensino a explorar ferramentas digitais.": "i'm a SCRL ambassador, and two reels i made about the app passed 5.7 million and 1.3 million views. i'm also part of the Picsart Creator Program, with videos made using AI, and on @rafasprojects i teach people how to explore digital tools.",
+  "gravo as cenas e a tela primeiro e a narração depois, para cada fala encaixar no passo certo. o roteiro é pensado antes da gravação. também atuo como UGC em outros nichos, como beleza, moda, alimentos e casa.": "i film the scenes and the screen first and record the voiceover after, so every line lands on the right step. the script is planned before filming. i also work as a UGC creator in other niches, like beauty, fashion, food and home.",
+  "embaixadora SCRL ★ Picsart Creator Program": "SCRL ambassador ★ Picsart Creator Program",
+  "nichos": "niches", "apps criativos, inteligência artificial, apps de serviço e gadgets": "creative apps, artificial intelligence, service apps and gadgets",
+  "formatos": "formats", "tutorial com tela, narração com demonstração, unboxing e vídeo para anúncio": "screen tutorials, voiceover with demo, unboxing and ad videos",
+  "equipamentos de gravação": "filming gear",
+  "iPhone 15 Pro (câmera principal), iPhone 11 (apoio e cenas de mim usando o celular), microfone Hollyland, iluminação variada e luz RGB da Ulanzi e tripé para celular da Ulanzi": "iPhone 15 Pro (main camera), iPhone 11 (backup and shots of me using my phone), Hollyland microphone, assorted lighting, Ulanzi RGB light and Ulanzi phone tripod",
+  "localização e idioma": "location and language", "Belo Horizonte, Brasil (GMT-3), português": "Belo Horizonte, Brazil (GMT-3), Portuguese",
+  // contas
+  "criação com IA e ferramentas digitais": "AI creation and digital tools", "nicho": "niche", "mediana de views": "median views",
+  "@ da conta": "@ account", "ver no tiktok": "see on tiktok", "ver no instagram": "see on instagram",
+  // destaques
+  "fotos horizontais com mais criatividade": "more creative horizontal photos", "+5,7M": "+5.7M", "+1,3M": "+1.3M", "views no reels": "views on reels",
+  "tutorial de app publicado no meu perfil.": "app tutorial posted on my profile.",
+  "um jeito fácil de deixar o perfil criativo": "an easy way to make your profile creative", "dica em tom de amiga mostrando o app.": "a friendly tip showing the app.",
+  // nichos e formatos
+  "apps criativos": "creative apps", "inteligência artificial": "artificial intelligence", "apps de serviço": "service apps",
+  "falando com a câmera + demo": "talking to camera + demo", "reação + demo + texto na tela": "reaction + demo + on-screen text",
+  "gesticulando + texto + demo": "gesturing + text + demo", "tutorial na tela": "screen tutorial",
+  // trabalhos tech
+  "fotos horizontais": "horizontal photos", "perfil mais criativo": "a more creative profile", "vídeos com IA para Shorts": "AI videos for Shorts",
+  "gancho POV e passo a passo": "POV hook and step by step", "passo a passo em texto na tela": "step by step with on-screen text",
+  "Picsart conectado ao ChatGPT": "Picsart connected to ChatGPT", "melhores preços": "best prices", "iFood e Decolar": "iFood and Decolar",
+  "passaporte de pontos": "points passport", "robô aspirador K30": "K30 robot vacuum",
+  // outros trabalhos
+  "um pouco do meu trabalho fora de tech, para você ver como eu crio em outros universos": "a bit of my work outside tech, so you can see how i create in other worlds",
+  "beleza": "beauty", "moda e acessórios": "fashion and accessories", "alimentos e bebidas": "food and drinks", "casa e decoração": "home and decor",
+  "bem-estar e fitness": "wellness and fitness", "anúncios": "ads",
+  "Rímel: Essence": "Mascara: Essence", "Protetor Solar em Bastão: Ollie": "Sunscreen Stick: Ollie", "Maquiagem: Sheglam": "Makeup: Sheglam",
+  "Haircare cachos esculturais: Dove": "Haircare, sculpted curls: Dove", "Campanha Black Popozuda: Clarinha": "Black Popozuda campaign: Clarinha",
+  "Campanha Black Popozuda: Creme termoativador": "Black Popozuda campaign: heat-activated cream", "Campanha Black Popozuda: Sérum lisinha": "Black Popozuda campaign: smoothing serum",
+  "Coleção Camisa Brasil: Hering (Versão 1)": "Brazil Jersey Collection: Hering (version 1)", "Coleção Camisa Brasil: Hering (Versão 2)": "Brazil Jersey Collection: Hering (version 2)",
+  "Uma peça, sete looks: Shein": "One piece, seven looks: Shein", "Promo: Óculos Zoss": "Promo: Zoss sunglasses", "Acessório Dia dos Pais: Gemany": "Father's Day accessory: Gemany",
+  "Vídeo game edição Go! Jelly": "Video game edition: Go! Jelly", "Unboxing de roupas: Temu": "Clothing unboxing: Temu", "Fit check academia: Dazy": "Gym fit check: Dazy",
+  "Trend de acessórios": "Accessories trend", "Receita: LaCreme": "Recipe: LaCreme", "Gel de unha: Bluwe": "Nail gel: Bluwe", "Luminária Cogumelo": "Mushroom lamp",
+  "Kit de Velas: Temu": "Candle set: Temu", "3 coisas que não podem faltar no banheiro: Coala Home": "3 bathroom must-haves: Coala Home",
+  "Campanha: Coala Home Chá Branco": "Campaign: Coala Home White Tea", "Barrinha Proteica: BOLD": "Protein bar: BOLD",
+  // fotos
+  "stills e fotos de produto. toque em uma foto para ver maior": "stills and product photos. tap a photo to see it bigger",
+  "Odorizante de ambiente: Coala Home": "Room fragrance: Coala Home", "Still de produto: máscara de cílios, Essence": "Product still: mascara, Essence",
+  "Kit Coala Home Chá Branco": "Coala Home White Tea kit", "Still de produto: maquiagem": "Product still: makeup", "Still de produto: protetor solar": "Product still: sunscreen",
+  "Still de produto: boné": "Product still: cap", "Still de produto com rosto: máscara de cílios, Essence": "Product still with face: mascara, Essence",
+  "Still de acessórios": "Accessories still", "Still de produto: blush, Sheglam": "Product still: blush, Sheglam",
+  "Still de produto: barra de proteína, Bold": "Product still: protein bar, Bold", "Still de acessórios: brincos": "Accessories still: earrings",
+  "Aplicação de máscara de cílios: Essence": "Mascara application: Essence",
+  // serviços
+  "criação e operação de uma conta dedicada ao seu app, com roteiro, gravação e postagem na frequência combinada.": "creating and running an account dedicated to your app, with scripting, filming and posting at the agreed frequency.",
+  "tutorial com gravação de tela": "screen recording tutorial", "o passo a passo dentro do app, com a minha narração guiando cada toque.": "the step by step inside the app, with my voiceover guiding every tap.",
+  "vídeo UGC": "UGC video", "uma situação real, o problema e o momento em que o seu produto resolve.": "a real situation, the problem and the moment your product solves it.",
+  "corte para anúncio": "ad cut", "gancho forte nos primeiros segundos, benefício claro e chamada para ação.": "a strong hook in the first seconds, a clear benefit and a call to action.",
+  "unboxing e demonstração": "unboxing and demo", "o aparelho saindo da caixa, ligado e em uso, com atenção aos detalhes.": "the device coming out of the box, switched on and in use, with attention to detail.",
+  "fotos de produto": "product photos", "imagens com cara de vida real para feed, site e anúncios.": "real-life looking images for feed, website and ads.",
+  "publicação no perfil": "posting on my profile", "conteúdo postado nas minhas redes, com a marca marcada, para chegar a novas pessoas.": "content posted on my social accounts, with the brand tagged, to reach new people.",
+  "pacote mensal": "monthly package", "vídeos recorrentes para acompanhar lançamentos, atualizações e funções novas.": "recurring videos to keep up with launches, updates and new features.",
+  // números e resultados
+  "views no maior reel": "views on my biggest reel", "+44 mil": "+44K", "interações nesse reel": "interactions on that reel",
+  "vídeos no portfólio": "videos in the portfolio", "conta canvas ativa": "active canvas account", "apps atendidos: SCRL e Picsart": "apps served: SCRL and Picsart",
+  "SCRL: fotos horizontais": "SCRL: horizontal photos", "SCRL: perfil mais criativo": "SCRL: a more creative profile",
+  "visualizações": "views", "curtidas": "likes", "salvamentos": "saves", "compartilhamentos": "shares",
+  "5,7 milhões": "5.7 million", "1,3 milhão": "1.3 million", "33 mil": "33K", "8,9 mil": "8.9K", "2 mil": "2K", "5,3 mil": "5.3K", "1,8 mil": "1.8K",
+  "assistir ao vídeo ↗": "watch the video ↗",
+  // avaliações
+  "avaliação da Coala Home": "review from Coala Home", "mensagem de marca parceira": "message from a partner brand",
+  "Chá Branco, Coala, o original. Nota 5. Adoramos trabalhar com a Rafa! ótimo conteúdo e bem alinhado com as expectativas da marca. Parabéns!": "Screenshot in Portuguese: White Tea, Coala, the original. Rating 5. We loved working with Rafa! great content, well aligned with the brand's expectations. Congratulations!",
+  "Bom dia Rafa! Tudo bem? Arrasouuu amei o capricho!": "Screenshot in Portuguese: Good morning Rafa! How are you? You nailed it, loved the care you put in!",
+  "Bom diaa. Seu conteúdo foi super aprovado pelo diretor!": "Screenshot in Portuguese: Good morning. The director totally approved your content!",
+  "Pode seguir na versão 2 Rafa. Gostamos da criatividade": "Screenshot in Portuguese: You can go ahead with version 2, Rafa. We liked the creativity"
+};
+const SUFIXO_EN = { " mil": "K" };
+const PT = Object.fromEntries(Object.entries(EN).map(([k,v]) => [v,k]));
+let idioma = "pt";
+const L = (pt, en) => idioma === "en" ? en : pt;
+const PADROES = [
+  [/^Capa do vídeo (.+) \((.+)\)$/, m => "Video cover: " + T(m[1]) + " (" + T(m[2]) + ")"],
+  [/^Ampliar print: (.+)$/, m => "Enlarge screenshot: " + T(m[1])],
+  [/^© (\d+) (.+), (.+)\. todos os direitos reservados\.$/, m => "© " + m[1] + " " + m[2] + ", " + T(m[3]) + ". all rights reserved."]
+];
+function T(txt){
+  if(idioma !== "en" || !txt) return txt;
+  const nucleo = txt.trim();
+  if(!nucleo) return txt;
+  let fora = EN[nucleo];
+  if(fora === undefined) for(const [re,f] of PADROES){ const m = nucleo.match(re); if(m){ fora = f(m); break; } }
+  if(fora === undefined && nucleo.includes(" · ")) fora = nucleo.split(" · ").map(T).join(" · ");
+  if(fora === undefined){ const i = nucleo.indexOf(": "); if(i > 0 && EN[nucleo.slice(0,i)] !== undefined) fora = EN[nucleo.slice(0,i)] + ": " + T(nucleo.slice(i+2)); }
+  return fora === undefined ? txt : txt.replace(nucleo, fora);
+}
+const ATRIBUTOS = ["alt","aria-label","title","placeholder"];
+function aplicarIdioma(lang){
+  idioma = lang === "en" ? "en" : "pt";
+  document.documentElement.lang = idioma === "en" ? "en" : "pt-BR";
+  try { localStorage.setItem("idioma", idioma); } catch(e) {}
+  document.querySelectorAll(".idioma .botao").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === idioma)));
+  const andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest("script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for(let n; (n = andar.nextNode());){
+    const v = n.nodeValue;
+    if(n.ptOriginal === undefined || (v !== n.ptOriginal && v !== n.enTexto)) n.ptOriginal = PT[v.trim()] !== undefined ? v.replace(v.trim(), PT[v.trim()]) : v;
+    idioma = "en"; n.enTexto = T(n.ptOriginal); idioma = lang === "en" ? "en" : "pt";
+    const novo = idioma === "en" ? n.enTexto : n.ptOriginal;
+    if(novo !== v) n.nodeValue = novo;
+  }
+  document.querySelectorAll(ATRIBUTOS.map(a => "[" + a + "]").join(",")).forEach(e => {
+    e.ptAtributos = e.ptAtributos || {};
+    ATRIBUTOS.forEach(a => {
+      if(!e.hasAttribute(a)) return;
+      const v = e.getAttribute(a), guardado = e.ptAtributos[a];
+      if(!guardado || (v !== guardado.pt && v !== guardado.en)){ idioma = "en"; e.ptAtributos[a] = { pt: v, en: T(v) }; idioma = lang === "en" ? "en" : "pt"; }
+      e.setAttribute(a, idioma === "en" ? e.ptAtributos[a].en : e.ptAtributos[a].pt);
+    });
+  });
+  const desc = document.querySelector('meta[name="description"]');
+  desc.ptOriginal = desc.ptOriginal || desc.content;
+  desc.content = L(desc.ptOriginal, "Rafaela Marzano, UGC content creator for apps, software, artificial intelligence and gadgets.");
+  if(typeof relogio === "function") relogio();
+  if(typeof atualizarTarefa === "function") atualizarTarefa();
+}
+/* ===================== FIM DO IDIOMA ===================== */
+
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; };
 const por = (id, itens) => $(id).append(...itens.filter(Boolean));
@@ -760,10 +970,10 @@ $("direitos").textContent = "© " + new Date().getFullYear() + " " + CONFIG.nome
 
 $("formulario").addEventListener("submit", e => {
   e.preventDefault();
-  const assunto = "Parceria UGC: " + $("f-nome").value;
-  const corpo = $("f-msg").value + "\n\nNome: " + $("f-nome").value + "\nE-mail: " + $("f-email").value;
+  const assunto = L("Parceria UGC: ", "UGC partnership: ") + $("f-nome").value;
+  const corpo = $("f-msg").value + "\n\n" + L("Nome: ", "Name: ") + $("f-nome").value + "\n" + L("E-mail: ", "Email: ") + $("f-email").value;
   location.href = "mailto:" + c.email + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
-  $("aviso").textContent = "agora é só enviar no seu aplicativo de e-mail. se ele não abrir, escreva para " + c.email;
+  $("aviso").textContent = L("agora é só enviar no seu aplicativo de e-mail. se ele não abrir, escreva para ", "now just send it from your email app. if it doesn't open, write to ") + c.email;
 });
 
 /* aba fotos */
@@ -772,7 +982,7 @@ por("mural", CONFIG.fotos.itens.map(f => {
   const li = el("li"), b = el("button"), img = new Image();
   b.type = "button"; img.src = IMAGENS[f.img] || f.img; img.alt = f.legenda; img.loading = "lazy"; img.style.objectPosition = f.pos || "center";
   b.append(img, el("span","",f.legenda)); li.append(b);
-  b.onclick = () => { $("visorImg").src = img.src; $("visorImg").alt = f.legenda; $("visorLegenda").textContent = f.legenda; visor.showModal(); };
+  b.onclick = () => { $("visorImg").src = img.src; $("visorImg").alt = T(f.legenda); $("visorLegenda").textContent = T(f.legenda); visor.showModal(); };
   return li;
 }));
 $("fechar").onclick = () => visor.close();
@@ -784,7 +994,7 @@ por("falas", CONFIG.depoimentos.map(d => {
   b.type = "button"; b.setAttribute("aria-label","Ampliar print: " + d.legenda);
   img.src = IMAGENS[d.img] || d.img; img.alt = d.alt;
   b.append(img); f.append(b, el("figcaption","",d.legenda));
-  b.onclick = () => { $("visorImg").src = img.src; $("visorImg").alt = d.alt; $("visorLegenda").textContent = d.legenda; visor.showModal(); };
+  b.onclick = () => { $("visorImg").src = img.src; $("visorImg").alt = T(d.alt); $("visorLegenda").textContent = T(d.legenda); visor.showModal(); };
   return f;
 }));
 
@@ -826,6 +1036,39 @@ function trocarAba(){
 }
 addEventListener("hashchange", trocarAba);
 trocarAba();
+/* barra de tarefas */
+const iniciar = $("iniciar"), menuIniciar = $("menuIniciar");
+const ICONES = { sobre: "☺", destaques: "▶", trabalhos: "▣", servicos: "✎", numeros: "▤", contato: "✉", "outros-trabalhos": "◈", fotos: "▦" };
+por("listaIniciar", [["sobre","sobre"],["destaques","destaques"],["trabalhos","trabalhos"],["servicos","serviços"],["numeros","números"],["contato","contato"],["-"],["outros-trabalhos","outros trabalhos"],["fotos","fotos"]].map(([id,nome]) => {
+  const li = el("li");
+  if(id === "-"){ li.append(el("hr")); return li; }
+  const a = el("a"); a.href = "#" + id; a.append(el("i","",ICONES[id]), el("span","",nome)); li.append(a); return li;
+}));
+const fecharIniciar = () => { menuIniciar.hidden = true; iniciar.setAttribute("aria-expanded","false"); };
+iniciar.onclick = e => { e.stopPropagation(); const abrir = menuIniciar.hidden; menuIniciar.hidden = !abrir; iniciar.setAttribute("aria-expanded", String(abrir)); if(abrir) menuIniciar.querySelector("a").focus(); };
+menuIniciar.onclick = e => { if(e.target.closest("a")) fecharIniciar(); };
+document.addEventListener("click", e => { if(!menuIniciar.hidden && !e.target.closest("#menuIniciar")) fecharIniciar(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !menuIniciar.hidden){ fecharIniciar(); iniciar.focus(); } });
+const NOME_ABA = { "aba-tech": "rafaela_marzano.exe", "aba-outros": "C:\\outros_trabalhos\\", "aba-fotos": "C:\\fotos\\" };
+function atualizarTarefa(){
+  const atual = ABAS[location.hash] || "aba-tech";
+  $("tarefaAtual").textContent = T(NOME_ABA[atual]);
+  $("tarefaAtual").href = atual === "aba-tech" ? "#inicio" : location.hash;
+}
+addEventListener("hashchange", atualizarTarefa);
+function relogio(){
+  const agora = new Date(), fuso = "America/Sao_Paulo", loc = idioma === "en" ? "en-US" : "pt-BR";
+  const r = $("relogio");
+  r.textContent = agora.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", timeZone: fuso });
+  r.dateTime = agora.toISOString();
+  r.title = agora.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: fuso });
+}
+setInterval(relogio, 10000);
+/* troca de idioma */
+document.querySelectorAll(".idioma .botao").forEach(b => b.onclick = () => aplicarIdioma(b.dataset.lang));
+let salvo = "pt"; try { salvo = localStorage.getItem("idioma") || "pt"; } catch(e) {}
+if(/[?&]lang=en/.test(location.search)) salvo = "en";
+aplicarIdioma(salvo);
 
 /* animações de entrada e contadores */
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -833,7 +1076,7 @@ function contar(li){
   const n = li.contar, b = li.querySelector("b"), inicio = performance.now();
   const passo = agora => {
     const p = Math.max(0, Math.min(1, (agora - inicio) / 1400));
-    b.textContent = (n.prefixo || "") + (n.valor * (1 - Math.pow(1 - p, 3))).toFixed(n.casas || 0).replace(".", ",") + (n.sufixo || "");
+    b.textContent = (n.prefixo || "") + (n.valor * (1 - Math.pow(1 - p, 3))).toFixed(n.casas || 0).replace(".", idioma === "en" ? "." : ",") + (idioma === "en" ? (SUFIXO_EN[n.sufixo] ?? n.sufixo ?? "") : (n.sufixo || ""));
     if(p < 1) requestAnimationFrame(passo);
   };
   requestAnimationFrame(passo);
