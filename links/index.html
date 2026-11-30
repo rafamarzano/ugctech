@@ -41,7 +41,7 @@ ul{list-style:none}
 .foto img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 h1{font:400 clamp(20px,6vw,26px)/1.4 var(--pixel);text-shadow:3px 3px 0 var(--rosa);margin-bottom:10px}
 .etiqueta{display:inline-block;font:400 19px/1 var(--mono);background:var(--manteiga);padding:6px 10px;border:2px solid var(--preto);margin-bottom:12px}
-.frase{font-size:15px;margin:0 auto 22px;max-width:34ch}
+.frase{font-size:15px;margin:0 auto 22px;max-width:36ch;white-space:pre-line}
 .links{display:flex;flex-direction:column;gap:12px;text-align:left}
 .link{display:flex;align-items:center;gap:12px;padding:6px 12px 6px 6px;text-decoration:none;color:var(--preto);transition:transform .12s}
 .link:hover{transform:translate(-2px,-2px);box-shadow:inset -1px -1px 0 var(--sombra),inset 1px 1px 0 #f4f2ee,4px 4px 0 rgba(26,26,26,.28)}
@@ -102,22 +102,22 @@ h1{font:400 clamp(20px,6vw,26px)/1.4 var(--pixel);text-shadow:3px 3px 0 var(--ro
    cada link: texto em português (pt) e em inglês (en), o endereço (url) e a cor do ícone.
    url vazio = o botão aparece apagado até você colocar o link. */
 const LINKS = [
+  { icone: "pdf", cor: "var(--rosa-claro)", url: "https://drive.google.com/file/d/1aI89hMhbEFahLHrSNcf7XBVAxZ3b0nq0/view?usp=drivesdk", destaque: true,
+    pt: ["PDF: histórias com IA", "o passo a passo para criar histórias com IA"], en: ["PDF: AI stories", "the step by step to create stories with AI"] },
+  { icone: "P", cor: "var(--lilas)", url: "https://picsartcreators.com/join/0GEL3y",
+    pt: ["picsart creators", "comece a criar com o Picsart e ganhe US$ 10 só por se cadastrar"], en: ["picsart creators", "start creating with Picsart and get US$10 just for signing up"] },
+  { icone: "S", cor: "var(--barra)", url: "https://app.sideshift.app/r/RAFAELAMARZANO",
+    pt: ["sideshift", "comece a ganhar em dólar"], en: ["sideshift", "start earning in US dollars"] },
   { icone: "ig", cor: "var(--rosa-claro)", url: "https://www.instagram.com/rafasprojects/",
     pt: ["instagram", "@rafasprojects"], en: ["instagram", "@rafasprojects"] },
   { icone: "tt", cor: "var(--menta)", url: "https://www.tiktok.com/@rafasprojects",
     pt: ["tiktok", "@rafasprojects"], en: ["tiktok", "@rafasprojects"] },
-  { icone: "★", cor: "var(--manteiga)", url: "https://rafamarzano.github.io/ugctech/", destaque: true,
-    pt: ["portfólio UGC tech", "vídeos para apps, IA e gadgets"], en: ["UGC tech portfolio", "videos for apps, AI and gadgets"] },
-  { icone: "P", cor: "var(--lilas)", url: "https://picsartcreators.com/join/0GEL3y",
-    pt: ["picsart creators", "entre no Picsart Creator Program pelo meu convite"], en: ["picsart creators", "join the Picsart Creator Program with my invite"] },
-  { icone: "S", cor: "var(--barra)", url: "https://app.sideshift.app/r/RAFAELAMARZANO",
-    pt: ["sideshift", "entre na Sideshift pelo meu convite"], en: ["sideshift", "join Sideshift with my invite"] },
-  { icone: "pdf", cor: "var(--rosa-claro)", url: "https://drive.google.com/file/d/1aI89hMhbEFahLHrSNcf7XBVAxZ3b0nq0/view?usp=drivesdk",
-    pt: ["PDF: histórias com IA", "o passo a passo para criar histórias com IA"], en: ["PDF: AI stories", "the step by step to create stories with AI"] }
+  { icone: "★", cor: "var(--manteiga)", url: "https://rafamarzano.github.io/ugctech/",
+    pt: ["portfólio UGC tech", "vídeos para apps, IA e gadgets"], en: ["UGC tech portfolio", "videos for apps, AI and gadgets"] }
 ];
 const TEXTOS = {
-  pt: { frase: "criadora de conteúdo UGC: transformo a tela do seu app em um vídeo que dá vontade de testar.", iniciar: "iniciar", rodape: "Belo Horizonte, Brasil", idioma: "Idioma" },
-  en: { frase: "UGC content creator: i turn your app's screen into a video that makes people want to try it.", iniciar: "start", rodape: "Belo Horizonte, Brazil", idioma: "Language" }
+  pt: { frase: "✨ te ensino a explorar o universo da criação com IA\n🤖 descubra novas possibilidades com ferramentas digitais", iniciar: "iniciar", rodape: "Belo Horizonte, Brasil", idioma: "Idioma" },
+  en: { frase: "✨ i teach you to explore the world of AI creation\n🤖 discover new possibilities with digital tools", iniciar: "start", rodape: "Belo Horizonte, Brazil", idioma: "Language" }
 };
 /* ===================== FIM ===================== */
 const SVG = {
